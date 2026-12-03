@@ -1,0 +1,54 @@
+{
+  "contacts": [
+    {
+      "id": "1",
+      "name": "Naruto Uzumaki",
+      "phone": "090-0000-0001",
+      "email": "naruto@example.com",
+      "favorite": true
+    },
+    {
+      "id": "2",
+      "name": "Sasuke Uchiha",
+      "phone": "090-0000-0002",
+      "email": "sasuke@example.com",
+      "favorite": false
+    },
+    {
+      "id": "4",
+      "name": "Kakashi Hatake",
+      "phone": "090-0000-0004",
+      "email": "kakashi@example.com",
+      "favorite": true
+    },
+    {
+      "id": "5",
+      "name": "Itachi Uchiha",
+      "phone": "090-0000-0005",
+      "email": "itachi@example.com",
+      "favorite": true
+    },
+    {
+      "id": "6",
+      "name": "Hinata Hyuga",
+      "phone": "090-0000-0006",
+      "email": "hinata@example.com",
+      "favorite": false
+    },
+    {
+      "id": "7",
+      "name": "Shikamaru Nara",
+      "phone": "090-0000-0007",
+      "email": "shikamaru@example.com",
+      "favorite": false
+    },
+    {
+      "name": "Gaara",
+      "phone": "090-0000-0008",
+      "email": "gaara@example.com",
+      "favorite": false,
+      "id": "HqWA4B0DM9o"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
