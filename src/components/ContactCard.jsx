@@ -1,4 +1,4 @@
-function ContactCard({ contact, onDelete, onFavorite }) {
+function ContactCard({ contact, onDelete, onFavorite, onEdit }) {
     return (
         <div className="contact-card">
             <h2>{contact.name}</h2>
@@ -7,6 +7,10 @@ function ContactCard({ contact, onDelete, onFavorite }) {
 
             <button onClick={() => onFavorite(contact.id, contact.favorite)}>
                 {contact.favorite ? "★" : "☆"}
+            </button>
+
+            <button onClick={() => onEdit(contact)}>
+                Edit
             </button>
 
             <button onClick={() => onDelete(contact.id)}>

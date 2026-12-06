@@ -8,25 +8,25 @@
       "favorite": true
     },
     {
-      "id": "2",
       "name": "Sasuke Uchiha",
       "phone": "090-0000-0002",
       "email": "sasuke@example.com",
-      "favorite": false
+      "favorite": false,
+      "id": "2"
     },
     {
       "id": "4",
       "name": "Kakashi Hatake",
       "phone": "090-0000-0004",
       "email": "kakashi@example.com",
-      "favorite": true
+      "favorite": false
     },
     {
       "id": "5",
       "name": "Itachi Uchiha",
       "phone": "090-0000-0005",
       "email": "itachi@example.com",
-      "favorite": true
+      "favorite": false
     },
     {
       "id": "6",

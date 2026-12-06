@@ -1,9 +1,148 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.container {
+  max-width: 950px;
+  margin: 40px auto;
+  padding: 25px;
 }
 
-body {
-  font-family: Arial, sans-serif;
+h1 {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 30px;
+  color: #eeeeee;
+}
+
+input {
+  background-color: #303540;
+  color: white;
+  border: 1px solid #454b58;
+  border-radius: 6px;
+  padding: 12px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #81b29a;
+}
+
+input::placeholder {
+  color: #999999;
+}
+
+.search-input {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.favorite-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  color: #cccccc;
+  cursor: pointer;
+}
+
+.favorite-filter input {
+  accent-color: #e9b949;
+  width: 16px;
+  height: 16px;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background-color: #242832;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+form input {
+  flex: 1;
+  min-width: 150px;
+}
+
+form button {
+  background-color: #81b29a;
+  color: #18251e;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+}
+
+form button:hover {
+  background-color: #a0c9b5;
+}
+
+.contact-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.contact-card {
+  background-color: #242832;
+  border: 1px solid #363b46;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.contact-card:hover {
+  border-color: #666d7a;
+}
+
+.contact-card h2 {
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.contact-card p {
+  color: #aeb5c2;
+  font-size: 15px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.contact-card button {
+  border: none;
+  border-radius: 5px;
+  padding: 8px 15px;
+  margin-top: 10px;
+  margin-right: 8px;
+}
+
+.contact-card button:nth-of-type(1) {
+  background-color: #343945;
+  color: #e9b949;
+  font-size: 18px;
+}
+
+.contact-card button:nth-of-type(2) {
+  background-color: #455b75;
+  color: white;
+}
+
+.contact-card button:nth-of-type(3) {
+  background-color: #854848;
+  color: white;
+}
+
+.contact-card button:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  .contact-list {
+    grid-template-columns: 1fr;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  .container {
+    margin: 10px auto;
+    padding: 15px;
+  }
 }
