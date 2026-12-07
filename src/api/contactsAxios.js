@@ -1,18 +1,16 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "https://contact-list-ir17.onrender.com"
+    baseURL: "https://contact-list-ir17.onrender.com/contacts"
 });
 
 export async function getContacts() {
     const response = await api.get("");
-
     return response.data;
 }
 
 export async function addContact(newContact) {
     const response = await api.post("", newContact);
-
     return response.data;
 }
 
