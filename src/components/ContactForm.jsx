@@ -1,74 +1,130 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+
+const schema = yup.object({
+    name: yup.string()
+        .trim()
+        .required("Enter your name")
+        .min(2, "Minimum 2 characters"),
+
+    phone: yup.string()
+        .trim()
+        .required("Enter phone number")
+        .min(7, "Phone number is too short"),
+
+    email: yup.string()
+        .trim()
+        .required("Enter email")
+        .email("Invalid email")
+});
 
 function ContactForm({ onAdd, editingContact, onUpdate }) {
-    const [name, setName] = useState("");
-    const [phone, setPhone] = useState("");
-    const [email, setEmail] = useState("");
+    const {
+        register,
+        handleSubmit,
+        reset,
+        formState: { errors }
+    } = useForm({
+        resolver: yupResolver(schema),
+        defaultValues: {
+            name: "",
+            phone: "",
+            email: ""
+        }
+    });
 
     useEffect(() => {
         if (editingContact !== null) {
-            setName(editingContact.name);
-            setPhone(editingContact.phone);
-            setEmail(editingContact.email);
+            reset({
+                name: editingContact.name,
+                phone: editingContact.phone,
+                email: editingContact.email
+            });
         }
-    }, [editingContact]);
+    }, [editingContact, reset]);
 
-    async function handleSubmit(event) {
-        event.preventDefault();
-
+    async function onSubmit(data) {
         if (editingContact !== null) {
             const updatedContact = {
-                name: name,
-                phone: phone,
-                email: email,
+                name: data.name,
+                phone: data.phone,
+                email: data.email,
                 favorite: editingContact.favorite
             };
 
             await onUpdate(editingContact.id, updatedContact);
         } else {
             const newContact = {
-                name: name,
-                phone: phone,
-                email: email,
+                name: data.name,
+                phone: data.phone,
+                email: data.email,
                 favorite: false
             };
 
             await onAdd(newContact);
         }
 
-        setName("");
-        setPhone("");
-        setEmail("");
+        reset({
+            name: "",
+            phone: "",
+            email: ""
+        });
     }
 
     return (
-        <form onSubmit={handleSubmit}>
-            <input
-                type="text"
-                placeholder="Name"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                required
-            />
+        <form onSubmit={handleSubmit(onSubmit)}>
+            <div className="form-field">
+                <input
+                    type="text"
+                    placeholder="Name"
+                    {...register("name")}
+                />
 
-            <input
-                type="tel"
-                placeholder="Phone"
-                value={phone}
-                onChange={(event) => setPhone(event.target.value)}
-                required
-            />
+                {errors.name && (
+                    <p className="form-error">{errors.name.message}</p>
+                )}
+            </div>
 
-            <input
-                type="email"
-                placeholder="Email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                required
-            />
+            <div className="form-field">
+                <input
+                    type="tel"
+                    placeholder="Phone"
+                    {...register("phone")}
+                />
+
+                {errors.phone && (
+                    <p className="form-error">{errors.phone.message}</p>
+                )}
+            </div>
+
+            <div className="form-field">
+                <input
+                    type="text"
+                    placeholder="Email"
+                    {...register("email")}
+                />
+
+                {errors.email && (
+                    <p className="form-error">{errors.email.message}</p>
+                )}
+            </div>
 
             <button type="submit">
                 {editingContact !== null ? "Save" : "Add Contact"}
+            </button>
+
+            <button
+                type="button"
+                className="clear-btn"
+                onClick={() => reset({
+                    name: "",
+                    phone: "",
+                    email: ""
+                })}
+            >
+                Clear
             </button>
         </form>
     );
