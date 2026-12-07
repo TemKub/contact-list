@@ -1,4 +1,4 @@
-const URL = "http://localhost:3000/contacts";
+const URL = "https://contact-list-ir17.onrender.com/contacts";
 
 export async function getContacts() {
     const response = await fetch(URL);
